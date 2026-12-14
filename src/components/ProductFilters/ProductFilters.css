@@ -1,37 +1,68 @@
+
 .product-sidebar {
   position: sticky;
-  top: 3.5rem;
+  top: 5rem;
   left: 0;
-  height: 85vh;
-  border-right: 1px solid var(--bg-secondary);
+  height: calc(100vh - 6rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid #eaeaea;
   margin-bottom: 1rem;
+  background-color: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
 }
 
 .product-sidebar,
 .product-wrapper {
-  padding-top: 0.25rem;
-  overflow-y: auto;
+  padding-top: 0.5rem;
 }
 
 .product-wrapper {
-  padding: 1rem 2rem;
+  padding: 1.5rem 2rem;
+  min-width: 0;
 }
+
+/* Sidebar heading */
 
 .product-sidebar .title {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: initial;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eeeeee;
 }
 
 .product-sidebar .heading-3 {
-  font-size: var(--heading-3);
-  font-weight: bold;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #171717;
 }
 
 .product-sidebar .clear-wrapper {
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+}
+
+.product-sidebar .clear-filter {
+  font-size: 0.8rem;
+  color: #737373;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.product-sidebar .clear-filter:hover {
+  color: #171717;
+}
+
+/* Filter sections */
+
+.filter-wrapper {
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid #eeeeee;
 }
 
 .filter-wrapper label,
@@ -39,70 +70,93 @@
   cursor: pointer;
 }
 
-/* Hide filter icon on large screens */
-
-.product-sidebar button {
-  display: none;
-  padding: 0;
-}
-
-.product-sidebar button {
-  margin-left: 0.5rem;
-}
-
-.product-sidebar .clear-filter {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  text-decoration: underline;
-}
-
-.filter-wrapper input[type="radio"],
-.filter-wrapper input[type="checkbox"],
-.filter-wrapper input[type="range"] {
-  accent-color: var(--primary-color);
-}
-
-.filter-wrapper,
-.product-sidebar .title {
-  padding: 0.5rem 2rem;
-  border-bottom: 1px solid var(--bg-secondary);
-}
-
 .filter-wrapper .filter-title {
-  font-size: var(--heading-3);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #171717;
+  margin-bottom: 0.75rem;
 }
 
 .filter-wrapper .filter-value {
-  padding: 0.5rem 0;
-  font-size: var(--heading-4);
-  color: var(--text-secondary);
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  color: #666666;
+  transition: color 0.2s ease;
+}
+
+.filter-wrapper .filter-value:hover {
+  color: #171717;
 }
 
 .filter-wrapper i {
-  color: var(--primary-color);
+  color: #171717;
 }
+
+/* Filter options */
 
 .filter-category > *,
 .filter-rating > *,
 .filter-sort > * {
   display: block;
+  margin-bottom: 0.5rem;
 }
+
+.filter-wrapper input[type="radio"],
+.filter-wrapper input[type="checkbox"],
+.filter-wrapper input[type="range"] {
+  accent-color: #171717;
+}
+
+.filter-wrapper input[type="checkbox"],
+.filter-wrapper input[type="radio"] {
+  margin-right: 0.5rem;
+}
+
+/* Price filter */
 
 .filter-price {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #525252;
+  margin-bottom: 0.75rem;
 }
 
 .filter-price + input {
   width: 100%;
+  accent-color: #171717;
 }
 
-/* MEDIA QUERIES */
+/* Filter button */
+
+.product-sidebar button {
+  display: none;
+  padding: 0;
+  margin-left: 0.5rem;
+  background: transparent;
+  border: none;
+  color: #171717;
+  cursor: pointer;
+}
+
+/* Mobile layout */
 
 @media screen and (max-width: 650px) {
   .product-sidebar {
     display: none;
+    position: fixed;
+    z-index: 1100;
+    top: 7rem;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 7rem);
     padding: 0;
+    margin: 0;
+    background-color: #ffffff;
+    border-top: 1px solid #eaeaea;
+    border-right: none;
   }
 
   .product-wrapper {
@@ -111,7 +165,7 @@
 
   .filter-wrapper,
   .product-sidebar .title {
-    padding: 0.5rem 1rem;
+    padding: 1rem;
   }
 
   .product-sidebar button {
@@ -119,18 +173,11 @@
   }
 
   .clear-wrapper i {
-    color: var(--primary-color);
+    color: #171717;
   }
 
-  .show-filter {
-    position: absolute;
+  .product-sidebar.show-filter {
     display: block;
-    width: 100vw;
-    height: 75vh;
-    bottom: 0;
-    left: 0;
-    top: 7rem;
-    border-top: 1px solid var(--bg-secondary);
   }
 
   .overflowY-hidden {

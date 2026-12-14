@@ -88,13 +88,18 @@ export const loginHandler = function (schema, request) {
         ],
       }
     );
-  } catch (error) {
-    return new Response(
-      500,
-      {},
-      {
-        error,
-      }
-    );
-  }
+  } catch (err) {
+  setLoading(false);
+
+  const errorMessage =
+    err.response?.data?.errors?.[0] ||
+    err.response?.data?.error?.message ||
+    err.response?.data?.message ||
+    "Something went wrong. Please try again.";
+
+  setLogin((prev) => ({
+    ...prev,
+    error: errorMessage,
+  }));
+}
 };

@@ -44,10 +44,10 @@ const Footer = () => {
         <div className="heading">Contact Us</div>
 
         <div className="sub-heading address">
-          <i className="fa fa-map-marker"></i>212 Oakbrook Center, Indiana
+          <i className="fa fa-map-marker"></i>Sandton Center, Pretoria
         </div>
         <div className="sub-heading phone">
-          <i className="fa fa-phone"></i>+91 21200 21200
+          <i className="fa fa-phone"></i>+15 823453212
         </div>
         <div className="sub-heading e-mail">
           <i className="fa fa-envelope"></i>support@essence.com

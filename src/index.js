@@ -1,3 +1,4 @@
+
 import React from "react";
 import ReactDOM from "react-dom";
 import App from "./App";
@@ -10,8 +11,9 @@ import { CartProvider } from "./contexts/cartContext";
 import { AddressProvider } from "./contexts/addressContext";
 import { OrderProvider } from "./contexts/orderContext";
 
-// Call make Server
-makeServer();
+if (process.env.NODE_ENV === "development") {
+  makeServer();
+}
 
 ReactDOM.render(
   <React.StrictMode>
