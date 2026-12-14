@@ -1,84 +1,208 @@
+
 .card-wrapper {
-  border: 1px solid var(--primary-color);
-  background-color: inherit;
-  box-shadow: var(--box-shadow);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-wrapper > div:first-child {
+  position: relative;
+  background: #f7f7f7;
 }
 
 .card-img {
+  display: block;
   width: 100%;
-  height: 16rem;
-  transform: scale(0.8);
+  height: 230px;
+  padding: 16px;
+  object-fit: contain;
+  transition: transform 0.35s ease;
 }
 
-.basic-card .card-heading,
-.basic-card .card-content {
-  padding: 0.5rem 0.5rem 0;
+.card-wrapper:hover .card-img {
+  transform: scale(1.06);
 }
 
 .basic-card .card-heading {
-  font-size: 1rem;
-  /* Ellipsis: */
   display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  min-height: 48px;
+  padding: 12px 14px 4px;
   overflow: hidden;
+  color: #222;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
-.card-content .price {
-  font-size: 1.1rem;
+.basic-card .card-heading:hover {
+  color: #555;
 }
 
-.card-content .previous-price {
-  opacity: 0.8;
-}
-
-.card-content .previous-price,
-.card-content .discount {
-  padding-left: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.basic-card .card-action {
-  padding: 0.5rem;
-}
-
-.card-action > button {
-  padding: 0.25rem;
-}
-
-.card-w-dismiss .card-dismiss {
-  font-size: 1rem;
-}
-
-.card-w-dismiss .card-dismiss i {
-  padding: 0.5rem;
-  border-radius: 50%;
-}
-
-.card-w-dismiss .card-dismiss:checked {
-  background-color: var(--text-color);
+.card-dismiss {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
 }
 
 .card-dismiss button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
   border-radius: 50%;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.card-dismiss button:hover {
+  transform: scale(1.12);
+}
+
+.card-w-dismiss .card-dismiss i {
+  font-size: 1rem;
+}
+
+.card-content {
+  padding: 8px 14px 12px;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-content .price {
+  color: #171717;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.card-content .previous-price {
+  color: #999;
+  font-size: 0.85rem;
+  text-decoration: line-through;
+}
+
+.card-content .discount {
+  color: #16803c;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.basic-card .card-action {
+  margin-top: auto;
+  padding: 0 14px 14px;
+}
+
+.card-action > button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #171717;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.card-action > button:hover {
+  background: #383838;
+}
+
+.card-action > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .card-wrapper.card-w-overlay {
-  background-color: var(--bg-grey);
+  background: #f5f5f5;
+}
+
+.card-w-overlay .overlay-bg {
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 .card-wrapper.card-w-overlay .cart-button {
   pointer-events: none;
   cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .card-wrapper.card-w-overlay .card-dismiss {
-  background-color: initial;
+  background: transparent;
 }
 
 .card-w-overlay .overlay-text {
-  font-size: 1rem;
-  width: 80%;
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  z-index: 3;
+  width: 75%;
+  padding: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  background: #171717;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
   text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .card-img {
+    height: 190px;
+  }
+
+  .basic-card .card-heading {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-img {
+    height: 160px;
+    padding: 10px;
+  }
+
+  .card-content {
+    padding: 8px 10px;
+  }
+
+  .basic-card .card-action {
+    padding: 0 10px 10px;
+  }
+
+  .card-action > button {
+    padding: 9px;
+    font-size: 0.82rem;
+  }
 }
